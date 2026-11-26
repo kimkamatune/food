@@ -226,7 +226,8 @@
     <div class="rowline">
       <span class="lab">보기</span>
       <div class="chips">
-        <button class="chip rand" id="randBtn">🎲 조건 내 랜덤 1곳</button>
+        <button class="chip" id="findBtn">🔍 검색</button>
+        <button class="chip rand" id="randBtn">🎲 랜덤 1곳</button>
         <button class="chip ghost" id="onlyNew" aria-pressed="false">🆕 신규만</button>
         <button class="chip ghost" id="onlyVisited" aria-pressed="false">⭐ 다녀온 곳만</button>
         <button class="chip ghost" id="exportBtn">⬇️ 기록 내보내기</button>
@@ -244,7 +245,7 @@
 <main>
   <div class="meta">
     <span id="count">—</span>
-    <span id="hint">카드의 ★·메모는 이 브라우저에만 저장됩니다</span>
+    <span id="hint">카드의 ★·메모는 이 브라우저에만 저장됩니다 · <b>/</b> 키로 바로 검색</span>
   </div>
   <div class="grid" id="grid"></div>
   <button class="more" id="more" hidden>더 보기</button>
@@ -335,7 +336,7 @@ const CATS = [
   { id:'solo', label:'🍚 혼밥',
     test: p => p.t.indexOf('혼밥') > -1 || /혼밥|혼자/.test(p.m + ' ' + p.why) },
   { id:'delivery', label:'🛵 배달·포장',
-    test: p => /배달|테이크아웃|포장(?!마차)/.test(p.m + ' ' + p.why + ' ' + p.n + ' ' + p.c) },
+    test: p => /배달|테이크아웃|포장(?:·|,|\s?(?:가능|주문|전문|운영))/.test(p.m + ' ' + p.why + ' ' + p.c) },
   { id:'guksu', label:'🍜 국밥·국수·노포',
     test: p => /국밥|순대|설렁탕|곰탕|국수|칼국수|냉면|백반|노포|찌개|전골|한식/.test(p.c) },
   { id:'meat', label:'🥩 고기·술집',
@@ -666,6 +667,14 @@ function openPicker() {
   overlay.classList.add('on');
 }
 document.getElementById('randBtn').onclick = openPicker;
+document.getElementById('findBtn').onclick = () => {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  setTimeout(() => qInput.focus(), 220);
+};
+document.addEventListener('keydown', e => {
+  const t = e.target.tagName;
+  if (e.key === '/' && t !== 'INPUT' && t !== 'TEXTAREA') { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); qInput.focus(); }
+});
 document.getElementById('pReroll').onclick = openPicker;
 document.getElementById('pClose').onclick = () => overlay.classList.remove('on');
 overlay.onclick = e => { if (e.target === overlay) overlay.classList.remove('on'); };
