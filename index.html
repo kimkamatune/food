@@ -4,9 +4,9 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>🍽️ 김카마미식 — 미식 지도 &amp; 맛집 검색기</title>
-<meta name="description" content="서울·수도권 3,200여 곳 미식 지도. 상호명·동네·메뉴·메모·태그를 초성까지 실시간 검색하고, 조건에 맞는 한 곳을 뽑아보세요. 네이버지도·요기요 바로가기 지원." />
+<meta name="description" content="전국 3,200여 곳 미식 지도. 상호명·동네·메뉴·메모·태그를 초성까지 실시간 검색하고, 조건에 맞는 한 곳을 뽑아보세요. 네이버지도·요기요 바로가기 지원." />
 <meta property="og:title" content="🍽️ 김카마미식 — 미식 지도 &amp; 맛집 검색기" />
-<meta property="og:description" content="3,200여 곳 미식 지도 · 초성 검색 · 조건 내 랜덤 뽑기" />
+<meta property="og:description" content="전국 3,200여 곳 미식 지도 · 초성 검색 · 조건 내 랜덤 뽑기" />
 <meta name="theme-color" content="#0f1115" />
 <style>
   :root{
@@ -133,7 +133,9 @@
   .foot{color:var(--dim);font-size:11.5px}
   .more{display:block;width:100%;margin:18px 0 0;padding:13px;background:var(--panel2);border:1px dashed var(--line);
     color:var(--txt);border-radius:12px;cursor:pointer;font-size:14px;font-family:inherit}
+  .more[hidden]{display:none}
   .empty{color:var(--dim);padding:44px 0;text-align:center}
+  .empty[hidden]{display:none}
   .empty b{display:block;color:var(--txt);font-size:15px;margin-bottom:8px}
   .empty button{margin-top:10px;background:var(--panel2);border:1px solid var(--line);color:var(--txt);
     border-radius:10px;padding:8px 14px;cursor:pointer;font-family:inherit;font-size:13px}
@@ -172,7 +174,7 @@
     <span class="logo">🍽️</span>
     <div>
       <h1>김카마미식 <span class="lil">미식 지도 &amp; 맛집 검색기</span></h1>
-      <p class="sub">서울·수도권 <b id="subTotal">3,200</b>여 곳을 직접 확인해 모은 리스트. 상호명·동네·메뉴·메모·태그를 <b>초성까지</b> 실시간 검색합니다.</p>
+      <p class="sub">전국 <b id="subTotal">3,200</b>여 곳을 직접 확인해 모은 리스트. 상호명·동네·메뉴·메모·태그를 <b>초성까지</b> 실시간 검색합니다.</p>
     </div>
   </div>
 
@@ -333,7 +335,7 @@ const CATS = [
   { id:'solo', label:'🍚 혼밥',
     test: p => p.t.indexOf('혼밥') > -1 || /혼밥|혼자/.test(p.m + ' ' + p.why) },
   { id:'delivery', label:'🛵 배달·포장',
-    test: p => /배달|포장|테이크아웃/.test(p.m + ' ' + p.why + ' ' + p.n + ' ' + p.c) },
+    test: p => /배달|테이크아웃|포장(?!마차)/.test(p.m + ' ' + p.why + ' ' + p.n + ' ' + p.c) },
   { id:'guksu', label:'🍜 국밥·국수·노포',
     test: p => /국밥|순대|설렁탕|곰탕|국수|칼국수|냉면|백반|노포|찌개|전골|한식/.test(p.c) },
   { id:'meat', label:'🥩 고기·술집',
